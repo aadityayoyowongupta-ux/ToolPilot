@@ -1,0 +1,42 @@
+const tools = [
+ {name:"ChatGPT",category:"AI",icon:"AI",desc:"An AI assistant for brainstorming, explanations, drafting and everyday problem-solving.",tags:"assistant writing research learning",url:"https://chatgpt.com/"},
+ {name:"Google Gemini",category:"AI",icon:"G",desc:"Google's AI assistant for asking questions, exploring ideas and working across supported Google services.",tags:"assistant research google",url:"https://gemini.google.com/"},
+ {name:"Claude",category:"AI",icon:"C",desc:"An AI assistant useful for writing, analysis, coding help and working through complex questions.",tags:"assistant writing analysis coding",url:"https://claude.ai/"},
+ {name:"Perplexity",category:"AI",icon:"P",desc:"An answer engine designed to help explore questions and discover information with source links.",tags:"research search answers",url:"https://www.perplexity.ai/"},
+ {name:"Grammarly",category:"Writing",icon:"Gr",desc:"Writing assistance for clarity, spelling, grammar and tone across supported apps.",tags:"grammar spelling editing",url:"https://www.grammarly.com/"},
+ {name:"LanguageTool",category:"Writing",icon:"LT",desc:"A writing checker for spelling, grammar and style in multiple languages.",tags:"grammar spelling proofreading",url:"https://languagetool.org/"},
+ {name:"Canva",category:"Design",icon:"Ca",desc:"A visual design platform for presentations, posters, social graphics and other creative work.",tags:"design graphics presentations",url:"https://www.canva.com/"},
+ {name:"Adobe Express",category:"Design",icon:"Ae",desc:"A design and content creation app for graphics, short videos, flyers and social content.",tags:"design graphics video",url:"https://www.adobe.com/express/"},
+ {name:"Figma",category:"Design",icon:"F",desc:"A collaborative interface design and prototyping platform used for websites and apps.",tags:"ui ux prototype website",url:"https://www.figma.com/"},
+ {name:"Photopea",category:"Design",icon:"Ph",desc:"A browser-based image editor that supports many common graphics file formats.",tags:"photo image editor",url:"https://www.photopea.com/"},
+ {name:"CapCut",category:"Video",icon:"CC",desc:"A video editor with tools for trimming, captions, effects and social video creation.",tags:"video editing captions shorts",url:"https://www.capcut.com/"},
+ {name:"Clipchamp",category:"Video",icon:"Cl",desc:"A browser-friendly video editor for assembling clips, adding text and exporting videos.",tags:"video editing microsoft",url:"https://clipchamp.com/"},
+ {name:"Descript",category:"Video",icon:"D",desc:"An audio and video editor with text-based editing and creator-focused workflows.",tags:"video audio podcast editing",url:"https://www.descript.com/"},
+ {name:"Notion",category:"Productivity",icon:"N",desc:"A flexible workspace for notes, documents, projects and team knowledge.",tags:"notes workspace planning",url:"https://www.notion.com/"},
+ {name:"Trello",category:"Productivity",icon:"T",desc:"A visual project management tool that organizes tasks into boards, lists and cards.",tags:"tasks project management kanban",url:"https://trello.com/"},
+ {name:"Todoist",category:"Productivity",icon:"✓",desc:"A task manager for capturing to-dos, setting due dates and organizing projects.",tags:"tasks to do planner",url:"https://todoist.com/"},
+ {name:"Google Docs",category:"Productivity",icon:"D",desc:"An online document editor for writing and collaborating on documents.",tags:"documents writing collaboration",url:"https://docs.google.com/"},
+ {name:"GitHub",category:"Coding",icon:"GH",desc:"A platform for hosting code, tracking changes and collaborating on software projects.",tags:"code repository developer",url:"https://github.com/"},
+ {name:"Visual Studio Code",category:"Coding",icon:"VS",desc:"A source-code editor with extensions, debugging and support for many programming languages.",tags:"code editor programming",url:"https://code.visualstudio.com/"},
+ {name:"Replit",category:"Coding",icon:"R",desc:"An online development environment for writing, running and sharing code projects.",tags:"coding online ide programming",url:"https://replit.com/"}
+];
+const grid=document.getElementById("toolGrid");
+const search=document.getElementById("searchInput");
+const filters=document.getElementById("filters");
+const empty=document.getElementById("emptyState");
+const count=document.getElementById("resultCount");
+let category="All";
+function render(){
+ const q=(search.value||"").trim().toLowerCase();
+ const shown=tools.filter(t=>(category==="All"||t.category===category||category==="AI"&&t.category==="AI") && [t.name,t.category,t.desc,t.tags].join(" ").toLowerCase().includes(q));
+ grid.innerHTML=shown.map(t=>`<article class="tool-card"><div class="tool-card-top"><span class="tool-icon">${t.icon}</span><span class="tool-category">${t.category}</span></div><h3>${t.name}</h3><p>${t.desc}</p><div class="tool-card-bottom"><span>Official website</span><a href="${t.url}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${t.name} official website">Visit site ↗</a></div></article>`).join("");
+ count.textContent=`${shown.length} ${shown.length===1?"tool":"tools"}`;
+ empty.hidden=shown.length!==0;
+}
+filters.addEventListener("click",e=>{const b=e.target.closest("button[data-category]");if(!b)return;category=b.dataset.category;filters.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));render()});
+search.addEventListener("input",render);
+document.getElementById("resetFilters").addEventListener("click",()=>{category="All";search.value="";filters.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x.dataset.category==="All"));render()});
+const menu=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");
+menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
+document.getElementById("year").textContent=new Date().getFullYear();
+render();
