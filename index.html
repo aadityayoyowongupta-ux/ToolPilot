@@ -49,10 +49,17 @@
     <button class="filter" data-category="Video">Video</button>
     <button class="filter" data-category="Productivity">Productivity</button>
     <button class="filter" data-category="Coding">Coding</button>
+    <button class="filter" data-category="Marketing">Marketing</button>
   </div>
   <div class="tool-grid" id="toolGrid" aria-live="polite"></div>
   <div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>No tools found</h3><p>Try another search term or select a different category.</p><button class="button secondary" id="resetFilters">Clear filters</button></div>
   <p class="directory-note">Tool features, availability and pricing can change. Always confirm current details, age requirements and terms on the official website before creating an account.</p>
+</section>
+
+<section class="deals-section section" id="deals">
+  <div class="section-heading"><div><p class="eyebrow">TOOLPILOT OFFER</p><h2>Metricool offer</h2><p class="section-sub">Explore Metricool and check whether this code is valid for your plan and region.</p></div></div>
+  <article class="deal-card"><div><span class="deal-label">COUPON CODE</span><h3>TOOLPILOT100</h3><p>Enter this code at checkout if eligible. Discount, availability and terms are controlled by Metricool and may change.</p></div><button class="button secondary" type="button" id="copyMetricoolCode">Copy code</button><a class="button primary" href="https://i.mtr.cool/tool" target="_blank" rel="sponsored noopener noreferrer">Explore Metricool ↗</a></article>
+  <p class="directory-note">Disclosure: ToolPilot may earn a commission if you purchase through the Metricool link, at no extra cost to you. Check the provider's current offer terms.</p>
 </section>
 
 <section class="how-section section">
@@ -75,6 +82,7 @@
   <div class="footer-links"><a href="about.html">About</a><a href="guides.html">Guides</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="affiliate-disclosure.html">Affiliate disclosure</a></div>
   <div class="footer-bottom"><span>© <span id="year"></span> ToolPilot</span><span>Independent directory · Not affiliated with listed brands</span></div>
 </footer>
+<script>document.getElementById("copyMetricoolCode")?.addEventListener("click",async()=>{const b=document.getElementById("copyMetricoolCode");try{await navigator.clipboard.writeText("TOOLPILOT100");b.textContent="Copied ✓"}catch(e){b.textContent="Copy unavailable"}});</script>
 <script src="app.js"></script>
 </body>
 </html>
