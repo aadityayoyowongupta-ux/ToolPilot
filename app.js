@@ -12,6 +12,7 @@ const tools = [
  {name:"CapCut",category:"Video",icon:"CC",desc:"A video editor with tools for trimming, captions, effects and social video creation.",tags:"video editing captions shorts",url:"https://www.capcut.com/"},
  {name:"Clipchamp",category:"Video",icon:"Cl",desc:"A browser-friendly video editor for assembling clips, adding text and exporting videos.",tags:"video editing microsoft",url:"https://clipchamp.com/"},
  {name:"Descript",category:"Video",icon:"D",desc:"An audio and video editor with text-based editing and creator-focused workflows.",tags:"video audio podcast editing",url:"https://www.descript.com/"},
+ {name:"Fliki",category:"Video",icon:"F",desc:"An AI-powered tool for turning text into videos with voiceovers.",tags:"video text to video ai voiceover",url:"https://fliki.ai/",affiliateUrl:"https://fliki.ai/?via=toolpilot"},
  {name:"Notion",category:"Productivity",icon:"N",desc:"A flexible workspace for notes, documents, projects and team knowledge.",tags:"notes workspace planning",url:"https://www.notion.com/"},
  {name:"Trello",category:"Productivity",icon:"T",desc:"A visual project management tool that organizes tasks into boards, lists and cards.",tags:"tasks project management kanban",url:"https://trello.com/"},
  {name:"Todoist",category:"Productivity",icon:"✓",desc:"A task manager for capturing to-dos, setting due dates and organizing projects.",tags:"tasks to do planner",url:"https://todoist.com/"},
