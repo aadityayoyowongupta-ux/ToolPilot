@@ -1,4 +1,5 @@
 const tools = [
+ {name:"Buildy.ai",category:"AI",icon:"B",desc:"An AI-powered builder for creating websites and apps.",tags:"website builder app builder no code",url:"https://www.buildy.ai/",affiliateUrl:"https://www.buildy.ai/?aff=WEHWzVegiuPt"},
  {name:"ChatGPT",category:"AI",icon:"AI",desc:"An AI assistant for brainstorming, explanations, drafting and everyday problem-solving.",tags:"assistant writing research learning",url:"https://chatgpt.com/"},
  {name:"Google Gemini",category:"AI",icon:"G",desc:"Google's AI assistant for asking questions, exploring ideas and working across supported Google services.",tags:"assistant research google",url:"https://gemini.google.com/"},
  {name:"Claude",category:"AI",icon:"C",desc:"An AI assistant useful for writing, analysis, coding help and working through complex questions.",tags:"assistant writing analysis coding",url:"https://claude.ai/"},
