@@ -1,6 +1,6 @@
 const tools = [
- {name:"Elementor",category:"Design",icon:"E",desc:"A visual WordPress website builder for designing and managing websites.",tags:"wordpress website builder web design landing pages",url:"https://elementor.com/",affiliateUrl:"https://be.elementor.com/visit/?bta=233188&brand=elementor"},
- {name:"Buildy.ai",category:"AI",icon:"B",desc:"An AI-powered builder for creating websites and apps.",tags:"website builder app builder no code",url:"https://www.buildy.ai/",affiliateUrl:"https://www.buildy.ai/?aff=WEHWzVegiuPt"},
+ {name:"Elementor",category:"Design",icon:"E",desc:"A visual WordPress website builder for designing and managing websites.",tags:"wordpress website builder web design landing pages",url:"https://elementor.com/",affiliateUrl:"https://be.elementor.com/visit/?bta=233188&brand=elementor",infoUrl:"elementor.html"},
+ {name:"Buildy.ai",category:"AI",icon:"B",desc:"An AI-powered builder for creating websites and apps.",tags:"website builder app builder no code",url:"https://www.buildy.ai/",affiliateUrl:"https://www.buildy.ai/?aff=WEHWzVegiuPt",infoUrl:"buildy.html"},
  {name:"ChatGPT",category:"AI",icon:"AI",desc:"An AI assistant for brainstorming, explanations, drafting and everyday problem-solving.",tags:"assistant writing research learning",url:"https://chatgpt.com/"},
  {name:"Google Gemini",category:"AI",icon:"G",desc:"Google's AI assistant for asking questions, exploring ideas and working across supported Google services.",tags:"assistant research google",url:"https://gemini.google.com/"},
  {name:"Claude",category:"AI",icon:"C",desc:"An AI assistant useful for writing, analysis, coding help and working through complex questions.",tags:"assistant writing analysis coding",url:"https://claude.ai/"},
@@ -14,7 +14,7 @@ const tools = [
  {name:"CapCut",category:"Video",icon:"CC",desc:"A video editor with tools for trimming, captions, effects and social video creation.",tags:"video editing captions shorts",url:"https://www.capcut.com/"},
  {name:"Clipchamp",category:"Video",icon:"Cl",desc:"A browser-friendly video editor for assembling clips, adding text and exporting videos.",tags:"video editing microsoft",url:"https://clipchamp.com/"},
  {name:"Descript",category:"Video",icon:"D",desc:"An audio and video editor with text-based editing and creator-focused workflows.",tags:"video audio podcast editing",url:"https://www.descript.com/"},
- {name:"Fliki",category:"Video",icon:"F",desc:"An AI-powered tool for turning text into videos with voiceovers.",tags:"video text to video ai voiceover",url:"https://fliki.ai/",affiliateUrl:"https://fliki.ai/?via=toolpilot"},
+ {name:"Fliki",category:"Video",icon:"F",desc:"An AI-powered tool for turning text into videos with voiceovers.",tags:"video text to video ai voiceover",url:"https://fliki.ai/",affiliateUrl:"https://fliki.ai/?via=toolpilot",infoUrl:"fliki.html"},
  {name:"Notion",category:"Productivity",icon:"N",desc:"A flexible workspace for notes, documents, projects and team knowledge.",tags:"notes workspace planning",url:"https://www.notion.com/"},
  {name:"Trello",category:"Productivity",icon:"T",desc:"A visual project management tool that organizes tasks into boards, lists and cards.",tags:"tasks project management kanban",url:"https://trello.com/"},
  {name:"Todoist",category:"Productivity",icon:"✓",desc:"A task manager for capturing to-dos, setting due dates and organizing projects.",tags:"tasks to do planner",url:"https://todoist.com/"},
@@ -22,7 +22,7 @@ const tools = [
  {name:"GitHub",category:"Coding",icon:"GH",desc:"A platform for hosting code, tracking changes and collaborating on software projects.",tags:"code repository developer",url:"https://github.com/"},
  {name:"Visual Studio Code",category:"Coding",icon:"VS",desc:"A source-code editor with extensions, debugging and support for many programming languages.",tags:"code editor programming",url:"https://code.visualstudio.com/"},
  {name:"Replit",category:"Coding",icon:"R",desc:"An online development environment for writing, running and sharing code projects.",tags:"coding online ide programming",url:"https://replit.com/"},
- {name:"Metricool",category:"Marketing",icon:"M",desc:"A social media management platform for planning, publishing and analysing content.",tags:"social media marketing scheduling analytics",url:"https://www.metricool.com/",affiliateUrl:"https://i.mtr.cool/tool",couponCode:"TOOLPILOT100"}
+ {name:"Metricool",category:"Marketing",icon:"M",desc:"A social media management platform for planning, publishing and analysing content.",tags:"social media marketing scheduling analytics",url:"https://www.metricool.com/",affiliateUrl:"https://i.mtr.cool/tool",infoUrl:"metricool.html",couponCode:"TOOLPILOT100"}
 ];
 const grid=document.getElementById("toolGrid");
 const search=document.getElementById("searchInput");
@@ -33,7 +33,7 @@ let category="All";
 function render(){
  const q=(search.value||"").trim().toLowerCase();
  const shown=tools.filter(t=>(category==="All"||t.category===category||category==="AI"&&t.category==="AI") && [t.name,t.category,t.desc,t.tags].join(" ").toLowerCase().includes(q));
- grid.innerHTML=shown.map(t=>`<article class="tool-card"><div class="tool-card-top"><span class="tool-icon">${t.icon}</span><span class="tool-category">${t.category}</span></div><h3>${t.name}</h3><p>${t.desc}</p><div class="tool-card-bottom"><span>${t.affiliateUrl?'<span class="partner-label">Partner link</span>':"Official website"}</span><a class="tool-visit" href="${t.affiliateUrl||t.url}" target="_blank" rel="${t.affiliateUrl?"sponsored noopener noreferrer":"noopener noreferrer"}" aria-label="Visit ${t.name} ${t.affiliateUrl?"via ToolPilot affiliate link":"official website"}">${t.affiliateUrl?"Explore tool ↗":"Visit official site ↗"}</a></div></article>`).join("");
+ grid.innerHTML=shown.map(t=>`<article class="tool-card"><div class="tool-card-top"><span class="tool-icon">${t.icon}</span><span class="tool-category">${t.category}</span></div><h3>${t.name}</h3><p>${t.desc}</p><div class="tool-card-bottom"><span>${t.affiliateUrl?'<span class="partner-label">Partner link</span>':"Official website"}</span><a class="tool-visit" href="${t.infoUrl||t.affiliateUrl||t.url}" ${t.infoUrl?"":"target=\"_blank\""} rel="${t.infoUrl?"noopener noreferrer":t.affiliateUrl?"sponsored noopener noreferrer":"noopener noreferrer"}" aria-label="${t.infoUrl?"Read ToolPilot guide for":"Visit"} ${t.name}">${t.infoUrl?"Read guide ↗":t.affiliateUrl?"Explore tool ↗":"Visit official site ↗"}</a></div></article>`).join("");
  count.textContent=`${shown.length} ${shown.length===1?"tool":"tools"}`;
  empty.hidden=shown.length!==0;
 }
