@@ -18,7 +18,8 @@ const tools = [
  {name:"Google Docs",category:"Productivity",icon:"D",desc:"An online document editor for writing and collaborating on documents.",tags:"documents writing collaboration",url:"https://docs.google.com/"},
  {name:"GitHub",category:"Coding",icon:"GH",desc:"A platform for hosting code, tracking changes and collaborating on software projects.",tags:"code repository developer",url:"https://github.com/"},
  {name:"Visual Studio Code",category:"Coding",icon:"VS",desc:"A source-code editor with extensions, debugging and support for many programming languages.",tags:"code editor programming",url:"https://code.visualstudio.com/"},
- {name:"Replit",category:"Coding",icon:"R",desc:"An online development environment for writing, running and sharing code projects.",tags:"coding online ide programming",url:"https://replit.com/"}
+ {name:"Replit",category:"Coding",icon:"R",desc:"An online development environment for writing, running and sharing code projects.",tags:"coding online ide programming",url:"https://replit.com/"},
+ {name:"Metricool",category:"Marketing",icon:"M",desc:"A social media management platform for planning, publishing and analysing content.",tags:"social media marketing scheduling analytics",url:"https://www.metricool.com/",affiliateUrl:"https://i.mtr.cool/tool",couponCode:"TOOLPILOT100"}
 ];
 const grid=document.getElementById("toolGrid");
 const search=document.getElementById("searchInput");
@@ -29,7 +30,7 @@ let category="All";
 function render(){
  const q=(search.value||"").trim().toLowerCase();
  const shown=tools.filter(t=>(category==="All"||t.category===category||category==="AI"&&t.category==="AI") && [t.name,t.category,t.desc,t.tags].join(" ").toLowerCase().includes(q));
- grid.innerHTML=shown.map(t=>`<article class="tool-card"><div class="tool-card-top"><span class="tool-icon">${t.icon}</span><span class="tool-category">${t.category}</span></div><h3>${t.name}</h3><p>${t.desc}</p><div class="tool-card-bottom"><span>Official website</span><a href="${t.url}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${t.name} official website">Visit site ↗</a></div></article>`).join("");
+ grid.innerHTML=shown.map(t=>`<article class="tool-card"><div class="tool-card-top"><span class="tool-icon">${t.icon}</span><span class="tool-category">${t.category}</span></div><h3>${t.name}</h3><p>${t.desc}</p><div class="tool-card-bottom"><span>${t.affiliateUrl?"Affiliate link":"Official website"}</span><a href="${t.affiliateUrl||t.url}" target="_blank" rel="${t.affiliateUrl?"sponsored noopener noreferrer":"noopener noreferrer"}" aria-label="Visit ${t.name} ${t.affiliateUrl?"via ToolPilot affiliate link":"official website"}">Visit site ↗</a></div></article>`).join("");
  count.textContent=`${shown.length} ${shown.length===1?"tool":"tools"}`;
  empty.hidden=shown.length!==0;
 }
