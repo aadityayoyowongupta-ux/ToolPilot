@@ -31,7 +31,7 @@ let category="All";
 function render(){
  const q=(search.value||"").trim().toLowerCase();
  const shown=tools.filter(t=>(category==="All"||t.category===category||category==="AI"&&t.category==="AI") && [t.name,t.category,t.desc,t.tags].join(" ").toLowerCase().includes(q));
- grid.innerHTML=shown.map(t=>`<article class="tool-card"><div class="tool-card-top"><span class="tool-icon">${t.icon}</span><span class="tool-category">${t.category}</span></div><h3>${t.name}</h3><p>${t.desc}</p><div class="tool-card-bottom"><span>${t.affiliateUrl?"Affiliate link":"Official website"}</span><a href="${t.affiliateUrl||t.url}" target="_blank" rel="${t.affiliateUrl?"sponsored noopener noreferrer":"noopener noreferrer"}" aria-label="Visit ${t.name} ${t.affiliateUrl?"via ToolPilot affiliate link":"official website"}">Visit site ↗</a></div></article>`).join("");
+ grid.innerHTML=shown.map(t=>`<article class="tool-card"><div class="tool-card-top"><span class="tool-icon">${t.icon}</span><span class="tool-category">${t.category}</span></div><h3>${t.name}</h3><p>${t.desc}</p><div class="tool-card-bottom"><span>${t.affiliateUrl?'<span class="partner-label">Partner link</span>':"Official website"}</span><a class="tool-visit" href="${t.affiliateUrl||t.url}" target="_blank" rel="${t.affiliateUrl?"sponsored noopener noreferrer":"noopener noreferrer"}" aria-label="Visit ${t.name} ${t.affiliateUrl?"via ToolPilot affiliate link":"official website"}">${t.affiliateUrl?"Explore tool ↗":"Visit official site ↗"}</a></div></article>`).join("");
  count.textContent=`${shown.length} ${shown.length===1?"tool":"tools"}`;
  empty.hidden=shown.length!==0;
 }
@@ -42,3 +42,6 @@ const menu=document.getElementById("menuToggle"),nav=document.getElementById("ma
 menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open))});
 document.getElementById("year").textContent=new Date().getFullYear();
 render();
+
+// Keyboard shortcut: press / to focus the directory search.
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){e.preventDefault();search.focus();}});
