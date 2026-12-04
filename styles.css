@@ -505,3 +505,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#e9ddc7 0,transparent 38%),lin
   .footer .footer-column a,
   .footer a:not(.brand){padding:9px 11px;margin:4px 4px 4px 0}
 }
+
+/* Keep multiple offer buttons comfortably separated on every featured card. */
+.featured-actions{display:flex;align-items:center;gap:12px;column-gap:12px;row-gap:10px;flex-wrap:wrap}
+.featured-actions>a,.featured-actions>button{margin-right:0}
