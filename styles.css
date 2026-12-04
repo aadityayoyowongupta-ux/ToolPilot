@@ -509,3 +509,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#e9ddc7 0,transparent 38%),lin
 /* Keep multiple offer buttons comfortably separated on every featured card. */
 .featured-actions{display:flex;align-items:center;gap:12px;column-gap:12px;row-gap:10px;flex-wrap:wrap}
 .featured-actions>a,.featured-actions>button{margin-right:0}
+
+/* Strong, explicit spacing for every pair of buttons in featured offers. */
+.featured-actions{display:flex!important;gap:18px!important;column-gap:18px!important;row-gap:12px!important;align-items:center;flex-wrap:wrap}
+.featured-actions>*+*{margin-left:10px!important}
