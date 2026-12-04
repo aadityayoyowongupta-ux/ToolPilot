@@ -25,31 +25,50 @@
   <div class="shell">
     <header class="top">
       <div class="brand"><span class="mark">✦</span><span>ToolPilot <span style="color:var(--muted);font-weight:500">/ Analytics</span></span></div>
-      <div class="private">◈ &nbsp; PRIVATE DASHBOARD — SETUP PENDING</div>
+      <div class="private">◈ &nbsp; ANALYTICS SNAPSHOT · ACCESS CONTROL PENDING</div>
     </header>
     <main>
       <section class="hero">
         <div><p class="eyebrow">PERFORMANCE OVERVIEW</p><h1>Your website, in numbers.</h1><p class="sub">A single place to understand visits, popular pages and affiliate link activity across ToolPilot.</p></div>
-        <span class="date">Analytics workspace</span>
+        <span class="date">GA4 snapshot · 5 Dec 2026 · Asia/Kolkata</span>
       </section>
       <section class="notice" role="status">
         <div class="notice-icon">i</div>
-        <div><strong>Dashboard interface is ready. Secure access and live data are not connected yet.</strong><p>This page is currently a design preview. No password is being checked here and the figures below are intentionally blank. A server-side login and analytics data connection must be configured before this page can show private reports.</p></div>
+        <div><strong>Current GA4 data uploaded. Automatic live refresh and password protection are still pending.</strong><p>This is a read-only snapshot fetched from the ToolPilot GA4 property through HYPD on 5 Dec 2026. The page is currently public: do not treat it as private until server-side password protection is added. Firebase setup is intentionally deferred.</p></div>
       </section>
       <section class="grid" aria-label="Key metrics">
-        <article class="metric"><div class="metric-label">Total visits</div><div class="metric-value">—</div><div class="metric-foot">Waiting for analytics connection</div></article>
-        <article class="metric"><div class="metric-label">Page views</div><div class="metric-value">—</div><div class="metric-foot">Waiting for analytics connection</div></article>
-        <article class="metric"><div class="metric-label">Affiliate clicks</div><div class="metric-value">—</div><div class="metric-foot">Waiting for event data</div></article>
-        <article class="metric"><div class="metric-label">Top traffic source</div><div class="metric-value">—</div><div class="metric-foot">Waiting for analytics connection</div></article>
+        <article class="metric"><div class="metric-label">Sessions · last 7 days</div><div class="metric-value">31</div><div class="metric-foot">GA4 sessions · today: no rows reported</div></article>
+        <article class="metric"><div class="metric-label">Page views · last 30 days</div><div class="metric-value">137</div><div class="metric-foot">Repeated views are included</div></article>
+        <article class="metric"><div class="metric-label">Affiliate clicks</div><div class="metric-value">0</div><div class="metric-foot">No affiliate_click event recorded in last 30 days</div></article>
+        <article class="metric"><div class="metric-label">Top traffic source</div><div class="metric-value">Direct</div><div class="metric-foot">25 sessions in source breakdown</div></article>
       </section>
       <div class="section-head"><h2>Affiliate link activity</h2><span>Partner-wise click report</span></div>
-      <section class="panel"><div class="table-wrap"><table><thead><tr><th>Partner</th><th>Clicks</th><th>Last activity</th></tr></thead><tbody><tr><td colspan="3"><div class="empty"><b>No report data yet</b>Partner click totals will appear here after the secure data connection is active.</div></td></tr></tbody></table></div></section>
+      <section class="panel"><div class="empty"><b>No affiliate_click events recorded</b>GA4 returned 0 events for this event name over the last 30 days. Generic click events (3) were seen, but they do not confirm partner-level affiliate tracking. Partner-wise click totals will appear once the dedicated event is received.</div></section>
       <div class="section-head"><h2>Most visited pages</h2><span>Page performance</span></div>
-      <section class="panel"><div class="empty"><b>No page data yet</b>Your most visited ToolPilot pages will be listed here.</div></section>
+      <section class="panel"><div class="table-wrap"><table><thead><tr><th>Page path</th><th>Views</th><th>Sessions</th></tr></thead><tbody>
+        <tr><td>/</td><td>88</td><td>15</td></tr>
+        <tr><td>/ToolPilot/</td><td>25</td><td>16</td></tr>
+        <tr><td>/ToolPilot/index.html</td><td>5</td><td>1</td></tr>
+        <tr><td>/ToolPilot/about.html</td><td>4</td><td>1</td></tr>
+        <tr><td>/ToolPilot/blog.html</td><td>3</td><td>2</td></tr>
+        <tr><td>/metricool</td><td>3</td><td>1</td></tr>
+        <tr><td>/buildy</td><td>2</td><td>2</td></tr>
+        <tr><td>/ToolPilot/contact.html</td><td>1</td><td>1</td></tr>
+        <tr><td>/ToolPilot/elementor.html</td><td>1</td><td>1</td></tr>
+        <tr><td>/ToolPilot/guides.html</td><td>1</td><td>1</td></tr>
+        <tr><td>/ToolPilot/privacy.html</td><td>1</td><td>1</td></tr>
+        <tr><td>/blog</td><td>1</td><td>1</td></tr>
+        <tr><td>/blog-social-media-tools</td><td>1</td><td>1</td></tr>
+        <tr><td>/guides</td><td>1</td><td>1</td></tr>
+        </tbody></table></div><p class="metric-foot" style="margin:14px 2px 0">Top 14 paths · last 30 days · 137 total page views across the property.</p></section>
       <div class="section-head"><h2>Traffic sources</h2><span>Where visitors come from</span></div>
-      <section class="panel"><div class="empty"><b>No traffic source data yet</b>Search, direct and referral traffic will be shown after the analytics connection.</div></section>
+      <section class="panel"><div class="table-wrap"><table><thead><tr><th>Channel group</th><th>Sessions</th><th>Users</th></tr></thead><tbody>
+        <tr><td>Direct</td><td>25</td><td>25</td></tr>
+        <tr><td>AI Assistant</td><td>6</td><td>4</td></tr>
+        <tr><td>Unassigned</td><td>3</td><td>3</td></tr>
+        </tbody></table></div><p class="metric-foot" style="margin:14px 2px 0">Source rows are shown as returned by GA4; their session subtotal may not exactly match the headline total.</p></section>
     </main>
-    <footer class="bottom">ToolPilot Analytics · <a href="./">Back to ToolPilot</a></footer>
+    <footer class="bottom">ToolPilot Analytics · Snapshot fetched 5 Dec 2026 · <a href="./">Back to ToolPilot</a></footer>
   </div>
 </body>
 </html>
