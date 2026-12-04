@@ -8,6 +8,7 @@
     {host:"fliki.ai",name:"Fliki"},
     {host:"mtr.cool",name:"Metricool"},
     {host:"systeme.io",name:"systeme.io"},
+    {host:"buildyai.com",name:"Buildy.ai"},
     {host:"buildy.ai",name:"Buildy.ai"}
   ];
   document.addEventListener("click",function(event){
