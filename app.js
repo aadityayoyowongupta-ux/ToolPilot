@@ -65,7 +65,7 @@ function getFallbackTools(q){
   const overlap=words.filter(w=>corpus.includes(w)).length;
   const categoryHit=words.some(w=>t.category.toLowerCase().includes(w));
   return {...t,_fallbackScore:overlap*2+(categoryHit?2:0)};
- }).filter(t=>t._fallbackScore>0).sort((a,b)=>b._fallbackScore-a._fallbackScore).slice(0,4);
+ }).filter(t=>t._fallbackScore>0&&(category==="All"||t.category===category)).sort((a,b)=>b._fallbackScore-a._fallbackScore).slice(0,4);
 }
 function render(){
  const q=(search.value||"").trim().toLowerCase();
