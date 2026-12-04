@@ -23,6 +23,7 @@ const tools = [
  {name:"Visual Studio Code",category:"Coding",icon:"VS",desc:"A source-code editor with extensions, debugging and support for many programming languages.",tags:"code editor programming",url:"https://code.visualstudio.com/"},
  {name:"Replit",category:"Coding",icon:"R",desc:"An online development environment for writing, running and sharing code projects.",tags:"coding online ide programming",url:"https://replit.com/"},
  {name:"Metricool",category:"Marketing",icon:"M",desc:"A social media management platform for planning, publishing and analysing content.",tags:"social media marketing scheduling analytics",url:"https://www.metricool.com/",affiliateUrl:"https://i.mtr.cool/tool",infoUrl:"metricool.html",couponCode:"TOOLPILOT100"},
+ {name:"systeme.io",category:"Marketing",icon:"S",desc:"An all-in-one platform for building websites, email campaigns, sales funnels and online courses.",tags:"email marketing sales funnels website builder automation online courses",url:"https://systeme.io/",affiliateUrl:"https://systeme.io/?sa=sa02879939632c0049efdc98cac8d881f888ed3c81"},
  {name:"Hostinger",category:"Website",icon:"H",desc:"Website hosting and domain services. Use coupon code TOOLPILOT2012 at checkout where eligible.",tags:"web hosting wordpress hosting domains website builder server",url:"https://www.hostinger.com/",affiliateUrl:"https://www.hostg.xyz/aff_c?offer_id=815&aff_id=251233&url_id=5282",infoUrl:"hostinger.html",couponCode:"TOOLPILOT2012"}
 ];
 const grid=document.getElementById("toolGrid");
