@@ -22,7 +22,8 @@ const tools = [
  {name:"GitHub",category:"Coding",icon:"GH",desc:"A platform for hosting code, tracking changes and collaborating on software projects.",tags:"code repository developer",url:"https://github.com/"},
  {name:"Visual Studio Code",category:"Coding",icon:"VS",desc:"A source-code editor with extensions, debugging and support for many programming languages.",tags:"code editor programming",url:"https://code.visualstudio.com/"},
  {name:"Replit",category:"Coding",icon:"R",desc:"An online development environment for writing, running and sharing code projects.",tags:"coding online ide programming",url:"https://replit.com/"},
- {name:"Metricool",category:"Marketing",icon:"M",desc:"A social media management platform for planning, publishing and analysing content.",tags:"social media marketing scheduling analytics",url:"https://www.metricool.com/",affiliateUrl:"https://i.mtr.cool/tool",infoUrl:"metricool.html",couponCode:"TOOLPILOT100"}
+ {name:"Metricool",category:"Marketing",icon:"M",desc:"A social media management platform for planning, publishing and analysing content.",tags:"social media marketing scheduling analytics",url:"https://www.metricool.com/",affiliateUrl:"https://i.mtr.cool/tool",infoUrl:"metricool.html",couponCode:"TOOLPILOT100"},
+ {name:"Hostinger",category:"Website",icon:"H",desc:"Website hosting and domain services. Use coupon code TOOLPILOT2012 at checkout where eligible.",tags:"web hosting wordpress hosting domains website builder server",url:"https://www.hostinger.com/",affiliateUrl:"https://www.hostg.xyz/aff_c?offer_id=815&aff_id=251233&url_id=5282",couponCode:"TOOLPILOT2012"}
 ];
 const grid=document.getElementById("toolGrid");
 const search=document.getElementById("searchInput");
