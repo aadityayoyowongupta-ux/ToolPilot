@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aadityayoyowongupta-ux.github.io/ToolPilot/sitemap.xml
+Sitemap: https://toolpilotai.github.io/ToolPilot/sitemap.xml
