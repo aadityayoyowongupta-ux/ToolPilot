@@ -472,3 +472,36 @@ body{background:radial-gradient(ellipse at 12% 0%,#e9ddc7 0,transparent 38%),lin
 .note-one{color:#68704a!important}.note-two{color:#713f4b!important}
 .hero-glow{background:rgba(113,63,75,.13)!important}
 @media(max-width:650px){.site-header nav{background:#e8ddc9!important;border-color:#cbbb9f!important}.hero{border-radius:0 0 22px 22px}}
+
+
+/* Improve visibility of bottom/footer navigation on every page */
+.footer .footer-links a,
+.footer .footer-column a,
+.footer a:not(.brand){
+  display:inline-flex;
+  align-items:center;
+  color:#4a2b30!important;
+  font-weight:700!important;
+  text-decoration:none;
+  background:#bda58a;
+  border:1px solid #927764;
+  border-radius:8px;
+  padding:8px 12px;
+  margin:3px 5px 3px 0;
+  box-shadow:0 2px 5px rgba(48,37,31,.12);
+}
+.footer .footer-links a:hover,
+.footer .footer-column a:hover,
+.footer a:not(.brand):hover{
+  color:#fff7e9!important;
+  background:#633b46!important;
+  border-color:#633b46!important;
+}
+.footer .footer-main{align-items:flex-start}
+.footer .footer-column{gap:9px}
+.footer .footer-bottom{color:#4d3d32!important}
+@media(max-width:650px){
+  .footer .footer-links a,
+  .footer .footer-column a,
+  .footer a:not(.brand){padding:9px 11px;margin:4px 4px 4px 0}
+}
