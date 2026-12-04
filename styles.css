@@ -406,3 +406,69 @@ a,button{-webkit-tap-highlight-color:transparent}
  .site-header nav{background:#fff;border:1px solid #e7e9f1;box-shadow:0 15px 30px rgba(35,45,78,.1)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* ToolPilot earthy palette — maroon, olive and warm beige; no white theme */
+:root{
+ --tp-ink:#30251f;--tp-muted:#74675b;--tp-violet:#713f4b;--tp-teal:#68704a;
+ --tp-border:#cfc0a9;--tp-surface:#e8ddc9;--tp-shadow:0 18px 48px rgba(47,34,29,.16);
+ --tp-bg:#d8c9ae;--tp-panel:#eee4d2;--tp-maroon:#633b46;--tp-olive:#69704b;
+}
+html,body{background:#d8c9ae!important;color:#30251f}
+body{background:radial-gradient(ellipse at 12% 0%,#e9ddc7 0,transparent 38%),linear-gradient(145deg,#d8c9ae,#cdbb9d 62%,#e4d7c1)!important}
+.site-header{background:rgba(226,214,193,.96)!important;border-bottom:1px solid #bbaa91;box-shadow:0 5px 22px rgba(54,39,32,.12)}
+.brand,.brand-mark{color:#f1e7d5}
+.brand-mark{background:linear-gradient(135deg,#754754,#965d60);box-shadow:0 5px 14px #57313b44}
+.site-header nav a:not(.nav-cta){color:#514238}
+.site-header nav a:not(.nav-cta):hover{color:#754653}
+.nav-cta,.button.primary,.primary,.featured-card>a,.featured-actions>a,.blog-article .article-cta{background:#713f4b!important;color:#f8efdf!important;box-shadow:0 8px 20px #57333c35}
+.hero{background:radial-gradient(ellipse at 78% 32%,#c5c3a1 0,transparent 40%),radial-gradient(ellipse at 12% 70%,#e9d8c2 0,transparent 37%),linear-gradient(120deg,#d8c9ae,#e8ddc9)!important}
+.hero:before{border-color:#88775e44;background-image:linear-gradient(#75664a12 1px,transparent 1px),linear-gradient(90deg,#75664a12 1px,transparent 1px)}
+.hero h1,.section h2,.how-section h2,.dashboard-head h2,.content-page h1,.content-page h2,.guide-item h2,.product-hero-card h2,.product-section h2,.product-cta h2,.blog-card h2,.blog-article h1,.blog-article h2{color:#352720!important}
+.hero h1 span,.content-page h1 span{background:linear-gradient(100deg,#713f4b,#68704a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .eyebrow,.eyebrow,.text-link,.blog-read{color:#713f4b!important}
+.hero-text,.section-sub,.how-intro>p:not(.eyebrow),.step p,.content-page p,.content-page li,.product-section p,.product-section li,.product-hero-card p,.product-cta p,.blog-card p,.blog-article p,.blog-article li{color:#6b5d4e!important}
+.dashboard-card,.tool-card,.guide-item,.blog-card,.search-wrap,.floating-note{background:#eee4d2!important;border:1px solid #c9b99f!important;box-shadow:0 12px 30px rgba(57,42,34,.12)!important}
+.dashboard-card{background:linear-gradient(145deg,#f0e6d5,#dcd0b9)!important}
+.dashboard-search,.dashboard-feature,.dashboard-mini{background:#e2d5bf!important;border-color:#c9b99f!important}
+.dashboard-search,.dashboard-search>span,.dashboard-feature b,.dashboard-mini b,.tool-card h3{color:#3b2d25!important}
+.dashboard-feature small,.dashboard-mini small,.tool-card p,.tool-card-bottom>span{color:#766857!important}
+.dashboard-mark,.feature-icon,.featured-icon,.step-icon{background:#d7c7a9!important;color:#713f4b!important}
+.dashboard-categories .dash-cat,.tool-category{background:#ddd1bb!important;color:#655746!important}
+.dashboard-categories .dash-cat.active,.filter.active{background:#69704b!important;color:#f6efdf!important;border-color:#69704b!important}
+.search-wrap input{background:transparent!important;color:#352720!important}
+.search-wrap input::placeholder{color:#887a68!important}
+.search-wrap kbd{background:#d9cbb4!important;color:#665846!important;border-color:#c8b99e!important}
+.filter{background:#e9dfcd!important;color:#625441!important;border:1px solid #cbbb9f!important}
+.filter:hover{background:#dcd0b8!important;color:#713f4b!important}
+.tool-card:hover,.blog-card:hover{border-color:#8d6870!important;box-shadow:0 18px 34px rgba(57,42,34,.18)!important}
+.tool-card-top .tool-icon{background:#e0d3bc!important;color:#713f4b!important}
+.tool-card-bottom{border-color:#d5c6ae!important}
+.tool-visit,.feature-arrow,.tiny-kicker,.featured-overline,.step-no{color:#68704a!important}
+.partner-label{background:#e2d1d0!important;color:#713f4b!important}
+.featured-tag,.blog-article .article-updated{background:#dce0c9!important;color:#4f5b37!important;border-color:#b9c09a!important}
+.featured-card{background:linear-gradient(130deg,#e9ddc9,#d6d4b8)!important;border-color:#c5b99d!important}
+.featured-metric{background:linear-gradient(130deg,#e1e1c9,#e9ddc9)!important;border-color:#c4c3a2!important}
+.featured-card h3,.featured-card>p:not(.featured-overline){color:#382b24!important}
+.featured-card small,.featured-disclosure{color:#756755!important}
+.copy-code{background:#dce0c9!important;color:#4e5b38!important;border-color:#bdc49e!important}
+.trust-strip{background:#e8ddc9!important;border-color:#cbbb9f!important;color:#756754!important}
+.trust-strip b{color:#44352a!important}
+.how-section{background:linear-gradient(180deg,transparent,#d2c3a9 48%,transparent)!important;border-color:#cbbb9f!important}
+.step{border-color:#c6b69b!important}
+.guide-banner,.product-hero-card,.product-cta{background:linear-gradient(115deg,#d8c8b0,#c9c7a7)!important;border:1px solid #bcae91!important}
+.guide-banner h2,.product-hero-card h2,.product-cta h2{color:#382a25!important}
+.button.light{background:#eee4d2!important;color:#713f4b!important;border:1px solid #c4b49a!important}
+.footer{background:#cbb99d!important;border-color:#b8a588!important}
+.footer-brand p,.footer-column,.footer-bottom{color:#685846!important}
+.footer-column b{color:#382b24!important}.footer-bottom{border-color:#b9a88d!important}
+.content-page a{color:#713f4b!important}
+.guide-item{background:#eee4d2!important}
+.product-hero-card{box-shadow:var(--tp-shadow)!important}
+.blog-card{background:linear-gradient(145deg,#eee4d2,#e1d4bd)!important}
+.blog-topic{color:#68704a!important}
+.blog-note{background:#e0ddc6!important;border-color:#c4c19f!important;color:#615c46!important}
+.floating-note{background:rgba(238,228,210,.96)!important}
+.note-one{color:#68704a!important}.note-two{color:#713f4b!important}
+.hero-glow{background:rgba(113,63,75,.13)!important}
+@media(max-width:650px){.site-header nav{background:#e8ddc9!important;border-color:#cbbb9f!important}.hero{border-radius:0 0 22px 22px}}
