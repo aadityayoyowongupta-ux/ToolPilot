@@ -32,10 +32,38 @@ const filters=document.getElementById("filters");
 const empty=document.getElementById("emptyState");
 const count=document.getElementById("resultCount");
 let category="All";
+// Match everyday task descriptions, including common Hinglish phrasing, to relevant tools.
+const searchIntents=[
+ {match:/\b(website|web site|webpage|web page|site|wordpress|domain|hosting)\b|website.{0,18}(bna|bana|banan|create|build|make)|(?:bna|bana|banan|create|build|make).{0,18}website/i,tools:["Hostinger","Elementor","Buildy.ai","systeme.io"],terms:["website","website builder","web hosting","domain","wordpress","landing page","no code","online store"]},
+ {match:/\b(instagram|social media|socials|facebook|content calendar|post schedule)\b|followers|engagement|social.{0,12}(manage|grow|schedule)/i,tools:["Metricool","Canva"],terms:["social media","analytics","scheduling","content planning","graphics"]},
+ {match:/\b(video|reel|shorts|youtube|voiceover|text to video)\b|video.{0,12}(bna|bana|create|edit)|(?:bna|bana|create|edit).{0,12}video/i,tools:["Fliki","CapCut","Clipchamp","Descript"],terms:["video","text to video","voiceover","video editing","captions"]},
+ {match:/\b(email marketing|email campaign|newsletter|mailing list|sales funnel|funnel|online course|automation)\b/i,tools:["systeme.io"],terms:["email marketing","sales funnel","automation","online courses"]},
+ {match:/\b(logo|poster|thumbnail|presentation|graphic|design|banner|social post)\b|design.{0,12}(bna|bana|create)/i,tools:["Canva","Adobe Express","Figma"],terms:["design","graphics","presentations","prototype"]},
+ {match:/\b(app|mobile app|application)\b|app.{0,12}(bna|bana|create|build)/i,tools:["Buildy.ai"],terms:["app builder","no code","app"]},
+ {match:/\b(hosting|server|website speed|domain name)\b/i,tools:["Hostinger"],terms:["hosting","domain","server"]},
+ {match:/\b(wordpress|elementor|page builder|landing page)\b/i,tools:["Elementor","Hostinger","systeme.io"],terms:["wordpress","landing pages","website builder"]}
+];
+const stopWords=new Set(["i","me","my","mujhe","hai","h","ke","liye","a","an","the","to","ka","ki","karo","karna","chahiye","please","want","need","make","create","build"]);
+function getSearchScore(t,q){
+ if(!q)return 1;
+ const corpus=[t.name,t.category,t.desc,t.tags,t.searchAliases||""].join(" ").toLowerCase();
+ let score=corpus.includes(q)?20:0;
+ const words=q.split(/[^a-z0-9]+/).filter(w=>w.length>1&&!stopWords.has(w));
+ for(const word of words)if(corpus.includes(word))score+=3;
+ for(const intent of searchIntents){
+  if(intent.match.test(q)){
+   if(intent.tools.includes(t.name))score+=30;
+   else if(intent.terms.some(term=>corpus.includes(term)))score+=5;
+  }
+ }
+ return score;
+}
 function render(){
  const q=(search.value||"").trim().toLowerCase();
- const shown=tools.filter(t=>(category==="All"||t.category===category||category==="AI"&&t.category==="AI") && [t.name,t.category,t.desc,t.tags].join(" ").toLowerCase().includes(q));
- grid.innerHTML=shown.map(t=>`<article class="tool-card"><div class="tool-card-top"><span class="tool-icon">${t.icon}</span><span class="tool-category">${t.category}</span></div><h3>${t.name}</h3><p>${t.desc}</p><div class="tool-card-bottom"><span>${t.affiliateUrl?'<span class="partner-label">Partner link</span>':"Official website"}</span><a class="tool-visit" href="${t.infoUrl||t.affiliateUrl||t.url}" ${t.infoUrl?"":"target=\"_blank\""} rel="${t.infoUrl?"noopener noreferrer":t.affiliateUrl?"sponsored noopener noreferrer":"noopener noreferrer"}" aria-label="${t.infoUrl?"Read ToolPilot guide for":"Visit"} ${t.name}">${t.infoUrl?"Read guide ↗":t.affiliateUrl?"Explore tool ↗":"Visit official site ↗"}</a></div></article>`).join("");
+ const shown=tools.map(t=>({...t,_score:getSearchScore(t,q)}))
+  .filter(t=>(category==="All"||t.category===category) && (!q||t._score>0))
+  .sort((a,b)=>b._score-a._score);
+ grid.innerHTML=shown.map(t=>`<article class="tool-card"><div class="tool-card-top"><span class="tool-icon">${t.icon}</span><span class="tool-category">${t.category}</span></div><h3>${t.name}</h3><p>${t.desc}</p><div class="tool-card-bottom"><span>${t.affiliateUrl?'<span class="partner-label">Partner link</span>':"Official website"}</span><a class="tool-visit" href="${t.infoUrl||t.affiliateUrl||t.url}" ${t.infoUrl?"":"target=\\"_blank\\""} rel="${t.infoUrl?"noopener noreferrer":t.affiliateUrl?"sponsored noopener noreferrer":"noopener noreferrer"}" aria-label="${t.infoUrl?"Read ToolPilot guide for":"Visit"} ${t.name}">${t.infoUrl?"Read guide ↗":t.affiliateUrl?"Explore tool ↗":"Visit official site ↗"}</a></div></article>`).join("");
  count.textContent=`${shown.length} ${shown.length===1?"tool":"tools"}`;
  empty.hidden=shown.length!==0;
 }
