@@ -58,12 +58,37 @@ function getSearchScore(t,q){
  }
  return score;
 }
+function getFallbackTools(q){
+ const words=q.split(/[^a-z0-9]+/).filter(w=>w.length>2&&!stopWords.has(w));
+ return tools.map(t=>{
+  const corpus=[t.name,t.category,t.desc,t.tags,t.searchAliases||""].join(" ").toLowerCase();
+  const overlap=words.filter(w=>corpus.includes(w)).length;
+  const categoryHit=words.some(w=>t.category.toLowerCase().includes(w));
+  return {...t,_fallbackScore:overlap*2+(categoryHit?2:0)};
+ }).filter(t=>t._fallbackScore>0).sort((a,b)=>b._fallbackScore-a._fallbackScore).slice(0,4);
+}
 function render(){
  const q=(search.value||"").trim().toLowerCase();
- const shown=tools.map(t=>({...t,_score:getSearchScore(t,q)}))
+ const ranked=tools.map(t=>({...t,_score:getSearchScore(t,q)}))
   .filter(t=>(category==="All"||t.category===category) && (!q||t._score>0))
   .sort((a,b)=>b._score-a._score);
- grid.innerHTML=shown.map(t=>`<article class="tool-card"><div class="tool-card-top"><span class="tool-icon">${t.icon}</span><span class="tool-category">${t.category}</span></div><h3>${t.name}</h3><p>${t.desc}</p><div class="tool-card-bottom"><span>${t.affiliateUrl?'<span class="partner-label">Partner link</span>':"Official website"}</span><a class="tool-visit" href="${t.infoUrl||t.affiliateUrl||t.url}" ${t.infoUrl?"":"target=\"_blank\""} rel="${t.infoUrl?"noopener noreferrer":t.affiliateUrl?"sponsored noopener noreferrer":"noopener noreferrer"}" aria-label="${t.infoUrl?"Read ToolPilot guide for":"Visit"} ${t.name}">${t.infoUrl?"Read guide ↗":t.affiliateUrl?"Explore tool ↗":"Visit official site ↗"}</a></div></article>`).join("");
+ const exact=ranked.filter(t=>t._score>=20);
+ const relevant=ranked.filter(t=>t._score>0&&t._score<20);
+ let shown=ranked;
+ let notice="";
+ if(q&&ranked.length===0){
+  const fallback=getFallbackTools(q);
+  if(fallback.length){
+   shown=fallback;
+   notice='<p class="search-feedback">No exact match found. These tools may be related to your search:</p>';
+  }else{
+   shown=[];
+   notice='<p class="search-feedback">No matching tool found yet. Try a tool name, category, or describe what you want to do.</p>';
+  }
+ }else if(q&&exact.length===0&&relevant.length){
+  notice='<p class="search-feedback">Showing tools related to what you described:</p>';
+ }
+ grid.innerHTML=notice+shown.map(t=>`<article class="tool-card"><div class="tool-card-top"><span class="tool-icon">${t.icon}</span><span class="tool-category">${t.category}</span></div><h3>${t.name}</h3><p>${t.desc}</p><div class="tool-card-bottom"><span>${t.affiliateUrl?'<span class="partner-label">Partner link</span>':"Official website"}</span><a class="tool-visit" href="${t.infoUrl||t.affiliateUrl||t.url}" ${t.infoUrl?"":"target=\"_blank\""} rel="${t.infoUrl?"noopener noreferrer":t.affiliateUrl?"sponsored noopener noreferrer":"noopener noreferrer"}" aria-label="${t.infoUrl?"Read ToolPilot guide for":"Visit"} ${t.name}">${t.infoUrl?"Read guide ↗":t.affiliateUrl?"Explore tool ↗":"Visit official site ↗"}</a></div></article>`).join("");
  count.textContent=`${shown.length} ${shown.length===1?"tool":"tools"}`;
  empty.hidden=shown.length!==0;
 }
