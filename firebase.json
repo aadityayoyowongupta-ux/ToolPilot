@@ -1,0 +1,1 @@
+{"functions":[{"source":"functions","codebase":"analytics"}],"hosting":{"public":"dashboard","ignore":["firebase-config.js","firebase-config.example.js"],"rewrites":[{"source":"/api/**","function":"analyticsApi"}]}}
